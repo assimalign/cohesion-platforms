@@ -21,7 +21,7 @@
             build. A pull request's versions are deleted when it closes: move the pin to a main build
             once the pull request merges. Empty uses the release floor.
         -->
-        <CohesionPackageVersion Condition="'$(CohesionPackageVersion)' == ''">10.0.0-preview.0.ci.185</CohesionPackageVersion>
+        <CohesionPackageVersion Condition="'$(CohesionPackageVersion)' == ''">10.0.0-preview.0.pr.1959.280</CohesionPackageVersion>
         <_CohesionPackageVersionFloor>[10.0.0-preview.1, )</_CohesionPackageVersionFloor>
         <_CohesionConsumedPackageVersion>$(_CohesionPackageVersionFloor)</_CohesionConsumedPackageVersion>
         <_CohesionConsumedPackageVersion Condition="'$(CohesionPackageVersion)' != ''">[$(CohesionPackageVersion)]</_CohesionConsumedPackageVersion>
@@ -35,9 +35,14 @@
             .github/scripts/Pack-CohesionSibling.ps1 uses each of these pins as a package root.
         -->
         <_CohesionPackage Include="Assimalign.Cohesion.Core" Version="$(_CohesionConsumedPackageVersion)" />
-        <_CohesionPackage Include="Assimalign.Cohesion.Hosting" Version="$(_CohesionConsumedPackageVersion)" />
-        <_CohesionPackage Include="Assimalign.Cohesion.Web" Version="$(_CohesionConsumedPackageVersion)" />
-        <_CohesionPackage Include="Assimalign.Cohesion.Web.Hosting" Version="$(_CohesionConsumedPackageVersion)" />
+        <_CohesionPackage Include="Assimalign.Cohesion.Fabric" Version="$(_CohesionConsumedPackageVersion)" />
+        <_CohesionPackage Include="Assimalign.Cohesion.Fabric.Platforms" Version="$(_CohesionConsumedPackageVersion)" />
+        <_CohesionPackage Include="Assimalign.Cohesion.Fabric.ResourceManager" Version="$(_CohesionConsumedPackageVersion)" />
+        <_CohesionPackage Include="Assimalign.Cohesion.Fabric.ResourceManager.Hosting" Version="$(_CohesionConsumedPackageVersion)" />
+        <_CohesionPackage Include="Assimalign.Cohesion.Fabric.Storage" Version="$(_CohesionConsumedPackageVersion)" />
+        <_CohesionPackage Include="Assimalign.Cohesion.Fabric.Storage.ResourceManager" Version="$(_CohesionConsumedPackageVersion)" />
+        <_CohesionPackage Include="Assimalign.Cohesion.Fabric.Workloads" Version="$(_CohesionConsumedPackageVersion)" />
+        <_CohesionPackage Include="Assimalign.Cohesion.Fabric.Workloads.ResourceManager" Version="$(_CohesionConsumedPackageVersion)" />
     </ItemGroup>
     <ItemGroup>
         <_CohesionPackage Include="KubernetesClient" Version="17.0.14" />
