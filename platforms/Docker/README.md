@@ -5,18 +5,18 @@ fabric volumes as named volumes on one Docker-compatible engine, Podman's includ
 
 | Project | Holds |
 | --- | --- |
-| [`Assimalign.Cohesion.Fabric.Docker.ResourceManager`](Assimalign.Cohesion.Fabric.Docker.ResourceManager/docs/OVERVIEW.md) | `DockerPlatform`, its options, and the workload and volume providers ([design](Assimalign.Cohesion.Fabric.Docker.ResourceManager/docs/DESIGN.md)) |
+| [`Assimalign.Cohesion.Fabric.ResourceManager.Docker`](Assimalign.Cohesion.Fabric.ResourceManager.Docker/docs/OVERVIEW.md) | `DockerPlatform`, its options, and the workload and volume providers ([design](Assimalign.Cohesion.Fabric.ResourceManager.Docker/docs/DESIGN.md)) |
 
 ## Dependencies
 
-- cohesion packages: `Assimalign.Cohesion.Fabric.Workloads.ResourceManager` and
-  `Assimalign.Cohesion.Fabric.Storage.ResourceManager`, at the build `CohesionPackageVersion` pins.
+- cohesion packages: `Assimalign.Cohesion.Fabric.ResourceManager.Workloads` and
+  `Assimalign.Cohesion.Fabric.ResourceManager.Storage`, at the build `CohesionPackageVersion` pins.
 - `platforms/Shared/PlatformWorkload.cs`, compiled in as internal source.
 - No Docker SDK: the engine API is spoken over its Unix socket, named pipe or plain TCP with
   `HttpClient` and source-generated JSON.
 
 ## Tests
 
-`dotnet test platforms/Docker/Assimalign.Cohesion.Fabric.Docker.ResourceManager/tests` runs the unit
+`dotnet test platforms/Docker/Assimalign.Cohesion.Fabric.ResourceManager.Docker/tests` runs the unit
 tests against an in-memory engine. Set `COHESION_DOCKER_E2E=1` to also run `DockerEndToEndTests`
 against the engine `DOCKER_HOST` names; `e2e-docker.yml` runs it weekly and on demand.

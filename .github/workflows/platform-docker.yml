@@ -24,7 +24,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
         projects:
-          - Assimalign.Cohesion.Fabric.Docker.ResourceManager
+          - Assimalign.Cohesion.Fabric.ResourceManager.Docker
     runs-on: ${{ fromJSON(vars.CI_RUNNERS || '{}')[matrix.os] || matrix.os }}
     steps:
       - uses: actions/checkout@v4

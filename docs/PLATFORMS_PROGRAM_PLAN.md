@@ -3,11 +3,10 @@
 ## Where the program stands
 
 **2026-12-08.** Docker and Kubernetes run on cohesion's December fabric model as
-`Assimalign.Cohesion.Fabric.Docker.ResourceManager` and
-`Assimalign.Cohesion.Fabric.Kubernetes.ResourceManager`. Each is an `IResourceManagerPlatform` with a
-workload provider and a volume provider, built against the cohesion packages of
-assimalign/cohesion#1959 (`10.0.0-preview.0.pr.1959.280`). That pin moves to a cohesion `main` build
-once #1959 merges, because a pull request's CI packages are deleted when it closes.
+`Assimalign.Cohesion.Fabric.ResourceManager.Docker` and
+`Assimalign.Cohesion.Fabric.ResourceManager.Kubernetes`. Each is an `IResourceManagerPlatform` with a workload provider and a volume provider, built on .NET 11
+against cohesion `main` (`11.0.0-preview.0.ci.302`, after assimalign/cohesion#1959, #1960 and #1961
+merged).
 
 What the platforms do not do yet:
 
@@ -54,3 +53,4 @@ for the Podman prerequisites.
 | 2026-10-31 | Revision rule | Kubernetes moved to Docker's revision and workload split (GK5, template version 3). |
 | 2026-11-24 | Pairs removed | The gateway/instance pairs were removed with cohesion's old application model. |
 | 2026-12-08 | Fabric platforms | Docker and Kubernetes resource manager platforms on the December fabric model; Podman end-to-end passes locally, kind end-to-end is CI-only. |
+| 2026-12-08 | .NET 11 | Moved to .NET 11 and cohesion main; packages renamed `Fabric.ResourceManager.<Platform>` after cohesion inverted its area resource manager names. Kubernetes rolls a change out one pod at a time. |

@@ -51,7 +51,7 @@ jobs:
       - name: Run KubernetesEndToEndTests
         shell: pwsh
         run: |
-          dotnet test platforms/Kubernetes/Assimalign.Cohesion.Fabric.Kubernetes.ResourceManager/tests/Assimalign.Cohesion.Fabric.Kubernetes.ResourceManager.Tests.csproj `
+          dotnet test platforms/Kubernetes/Assimalign.Cohesion.Fabric.ResourceManager.Kubernetes/tests/Assimalign.Cohesion.Fabric.ResourceManager.Kubernetes.Tests.csproj `
             --configuration Release `
             --filter 'FullyQualifiedName~KubernetesEndToEndTests' `
             --logger 'trx;LogFileName=kind.trx' --results-directory "$env:RUNNER_TEMP/kind-results"

@@ -38,7 +38,7 @@ jobs:
       - name: Run DockerEndToEndTests
         shell: pwsh
         run: |
-          dotnet test platforms/Docker/Assimalign.Cohesion.Fabric.Docker.ResourceManager/tests/Assimalign.Cohesion.Fabric.Docker.ResourceManager.Tests.csproj `
+          dotnet test platforms/Docker/Assimalign.Cohesion.Fabric.ResourceManager.Docker/tests/Assimalign.Cohesion.Fabric.ResourceManager.Docker.Tests.csproj `
             --configuration Release `
             --filter 'FullyQualifiedName~DockerEndToEndTests' `
             --logger 'trx;LogFileName=docker.trx' --results-directory "$env:RUNNER_TEMP/docker-results"

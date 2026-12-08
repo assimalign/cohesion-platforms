@@ -1,7 +1,7 @@
 # Platform Areas (`platforms/**`)
 
 This repository holds each platform's resource manager package,
-`Assimalign.Cohesion.Fabric.<Platform>.ResourceManager`, named as a fabric area's resource manager
+`Assimalign.Cohesion.Fabric.ResourceManager.<Platform>`, named as a fabric area's resource manager
 project is. It holds the platform's `IResourceManagerPlatform` and its resource providers, which
 derive from the fabric area bases (`WorkloadResourceProvider`, `VolumeResourceProvider`). See
 `../cohesion/.claude/rules/fabric.md`.
@@ -11,8 +11,8 @@ derive from the fabric area bases (`WorkloadResourceProvider`, `VolumeResourcePr
 ```
 platforms/
 ├── Shared/        PlatformWorkload.cs: linked into each platform as Internal source
-├── Docker/        Fabric.Docker.ResourceManager
-└── Kubernetes/    Fabric.Kubernetes.ResourceManager
+├── Docker/        Fabric.ResourceManager.Docker
+└── Kubernetes/    Fabric.ResourceManager.Kubernetes
 ```
 
 - A platform type package, `Assimalign.Cohesion.Fabric.<Platform>`, comes when a platform needs a
@@ -39,12 +39,18 @@ COHPLT001 rejects `Assimalign.Cohesion.<X>.ApplicationModel`,
 `Assimalign.Cohesion.<X>.Hosting[.*]`, `Assimalign.Cohesion.<X>.Application`, and
 `Microsoft.Extensions.*`.
 
+Since .NET 11, `Microsoft.NETCore.App` itself carries `Microsoft.Extensions.*.Abstractions` and the
+Logging and Options source generators. `build/Targets/Build.References.Framework.targets` removes them
+from every project's compile references and analyzers after the targeting pack resolves (owner
+decision, 2026-12-08: the partial hide), so code cannot name their types and COHPLT001 never sees
+them. They stay in the shared framework at run time. The Cohesion SDK carries the same target.
+
 ## CI and packages
 
 - **`ci-packages.yml`** tests and packs every project in `CI_PACKAGE_PROJECTS` on every `main`
   push and same-repository pull request, and publishes them. The
-  publisher targets Assimalign GitHub Packages and uses CI versions (`10.0.0-preview.0.ci.<run>`
-  or `10.0.0-preview.0.pr.<pr>.<run>`).
+  publisher targets Assimalign GitHub Packages and uses CI versions (`11.0.0-preview.0.ci.<run>`
+  or `11.0.0-preview.0.pr.<pr>.<run>`).
 - **The cohesion pin.** `CohesionPackageVersion` in
   `build/Targets/Build.References.Packages.targets` pins a single cohesion CI build from its
   own `ci-packages.yml`. A pull request's cohesion CI versions are deleted when it closes.

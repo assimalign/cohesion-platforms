@@ -20,6 +20,7 @@
 		<File Path="build/Targets/Build.Constants.props" />
 		<File Path="build/Targets/Build.Global.props" />
 		<File Path="build/Targets/Build.References.Analyzers.targets" />
+		<File Path="build/Targets/Build.References.Framework.targets" />
 		<File Path="build/Targets/Build.References.Packages.targets" />
 		<File Path="build/Targets/Build.References.Projects.targets" />
 		<File Path="build/Targets/Build.Rules.targets" />
@@ -37,28 +38,28 @@
 	<Folder Name="/cohesion-platforms/platforms/Docker/">
 		<File Path="platforms/Docker/README.md" />
 	</Folder>
-	<Folder Name="/cohesion-platforms/platforms/Docker/Assimalign.Cohesion.Fabric.Docker.ResourceManager/docs/">
-		<File Path="platforms/Docker/Assimalign.Cohesion.Fabric.Docker.ResourceManager/docs/OVERVIEW.md" />
-		<File Path="platforms/Docker/Assimalign.Cohesion.Fabric.Docker.ResourceManager/docs/DESIGN.md" />
+	<Folder Name="/cohesion-platforms/platforms/Docker/Assimalign.Cohesion.Fabric.ResourceManager.Docker/docs/">
+		<File Path="platforms/Docker/Assimalign.Cohesion.Fabric.ResourceManager.Docker/docs/OVERVIEW.md" />
+		<File Path="platforms/Docker/Assimalign.Cohesion.Fabric.ResourceManager.Docker/docs/DESIGN.md" />
 	</Folder>
-	<Folder Name="/cohesion-platforms/platforms/Docker/Assimalign.Cohesion.Fabric.Docker.ResourceManager/src/">
-		<Project Path="platforms/Docker/Assimalign.Cohesion.Fabric.Docker.ResourceManager/src/Assimalign.Cohesion.Fabric.Docker.ResourceManager.csproj" />
+	<Folder Name="/cohesion-platforms/platforms/Docker/Assimalign.Cohesion.Fabric.ResourceManager.Docker/src/">
+		<Project Path="platforms/Docker/Assimalign.Cohesion.Fabric.ResourceManager.Docker/src/Assimalign.Cohesion.Fabric.ResourceManager.Docker.csproj" />
 	</Folder>
-	<Folder Name="/cohesion-platforms/platforms/Docker/Assimalign.Cohesion.Fabric.Docker.ResourceManager/tests/">
-		<Project Path="platforms/Docker/Assimalign.Cohesion.Fabric.Docker.ResourceManager/tests/Assimalign.Cohesion.Fabric.Docker.ResourceManager.Tests.csproj" />
+	<Folder Name="/cohesion-platforms/platforms/Docker/Assimalign.Cohesion.Fabric.ResourceManager.Docker/tests/">
+		<Project Path="platforms/Docker/Assimalign.Cohesion.Fabric.ResourceManager.Docker/tests/Assimalign.Cohesion.Fabric.ResourceManager.Docker.Tests.csproj" />
 	</Folder>
 	<Folder Name="/cohesion-platforms/platforms/Kubernetes/">
 		<File Path="platforms/Kubernetes/README.md" />
 	</Folder>
-	<Folder Name="/cohesion-platforms/platforms/Kubernetes/Assimalign.Cohesion.Fabric.Kubernetes.ResourceManager/docs/">
-		<File Path="platforms/Kubernetes/Assimalign.Cohesion.Fabric.Kubernetes.ResourceManager/docs/OVERVIEW.md" />
-		<File Path="platforms/Kubernetes/Assimalign.Cohesion.Fabric.Kubernetes.ResourceManager/docs/DESIGN.md" />
+	<Folder Name="/cohesion-platforms/platforms/Kubernetes/Assimalign.Cohesion.Fabric.ResourceManager.Kubernetes/docs/">
+		<File Path="platforms/Kubernetes/Assimalign.Cohesion.Fabric.ResourceManager.Kubernetes/docs/OVERVIEW.md" />
+		<File Path="platforms/Kubernetes/Assimalign.Cohesion.Fabric.ResourceManager.Kubernetes/docs/DESIGN.md" />
 	</Folder>
-	<Folder Name="/cohesion-platforms/platforms/Kubernetes/Assimalign.Cohesion.Fabric.Kubernetes.ResourceManager/src/">
-		<Project Path="platforms/Kubernetes/Assimalign.Cohesion.Fabric.Kubernetes.ResourceManager/src/Assimalign.Cohesion.Fabric.Kubernetes.ResourceManager.csproj" />
+	<Folder Name="/cohesion-platforms/platforms/Kubernetes/Assimalign.Cohesion.Fabric.ResourceManager.Kubernetes/src/">
+		<Project Path="platforms/Kubernetes/Assimalign.Cohesion.Fabric.ResourceManager.Kubernetes/src/Assimalign.Cohesion.Fabric.ResourceManager.Kubernetes.csproj" />
 	</Folder>
-	<Folder Name="/cohesion-platforms/platforms/Kubernetes/Assimalign.Cohesion.Fabric.Kubernetes.ResourceManager/tests/">
-		<Project Path="platforms/Kubernetes/Assimalign.Cohesion.Fabric.Kubernetes.ResourceManager/tests/Assimalign.Cohesion.Fabric.Kubernetes.ResourceManager.Tests.csproj" />
+	<Folder Name="/cohesion-platforms/platforms/Kubernetes/Assimalign.Cohesion.Fabric.ResourceManager.Kubernetes/tests/">
+		<Project Path="platforms/Kubernetes/Assimalign.Cohesion.Fabric.ResourceManager.Kubernetes/tests/Assimalign.Cohesion.Fabric.ResourceManager.Kubernetes.Tests.csproj" />
 	</Folder>
 	<Folder Name="/cohesion-platforms/platforms/Shared/">
 		<File Path="platforms/Shared/PlatformWorkload.cs" />

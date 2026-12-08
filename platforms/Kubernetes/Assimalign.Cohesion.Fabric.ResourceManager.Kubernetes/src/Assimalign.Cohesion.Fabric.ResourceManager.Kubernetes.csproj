@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<RootNamespace>Assimalign.Cohesion.Fabric.ResourceManager.Kubernetes</RootNamespace>
+		<Description>The Kubernetes platform of a Cohesion resource manager: runs fabric workloads as Deployments, StatefulSets or Jobs with a Service, and applies fabric volumes as PersistentVolumeClaims, through the cluster's API server.</Description>
+	</PropertyGroup>
+	<ItemGroup>
+		<CohesionPackageReference Include="Assimalign.Cohesion.Fabric.ResourceManager.Storage" />
+		<CohesionPackageReference Include="Assimalign.Cohesion.Fabric.ResourceManager.Workloads" />
+		<CohesionPackageReference Include="KubernetesClient" />
+	</ItemGroup>
+	<ItemGroup>
+		<!-- What every platform does the same way for a workload, compiled into each platform package. -->
+		<Compile Include="..\..\..\Shared\PlatformWorkload.cs" Link="Internal\PlatformWorkload.cs" />
+	</ItemGroup>
+</Project>

@@ -63,7 +63,7 @@ internal static class PlatformWorkload
     /// The image a workload runs: its own image, or the image the platform's options bind to its program.
     /// </summary>
     /// <returns>The image, or <see langword="null"/> when the workload names a program no image is bound to.</returns>
-    public static string? GetImage(IWorkloadResource workload, IReadOnlyDictionary<string, string> programImages)
+    public static string? GetImage(WorkloadResource workload, IReadOnlyDictionary<string, string> programImages)
     {
         var source = workload.Source;
         if (source.Image is { Length: > 0 } image)
@@ -82,13 +82,13 @@ internal static class PlatformWorkload
     /// </summary>
     /// <returns>The settings in ordinal key order, or <see langword="null"/> when one could not be resolved.</returns>
     public static SortedDictionary<string, string>? ResolveSettings(
-        IWorkloadResource workload,
+        WorkloadResource workload,
         ResourceOperationContext context,
         List<ResourceDiagnostic> diagnostics)
     {
         var settings = new SortedDictionary<string, string>(StringComparer.Ordinal);
         var resolved = true;
-        foreach (var setting in workload.Spec.Settings)
+        foreach (var setting in workload.Properties.Settings)
         {
             switch (setting.Value)
             {
@@ -127,7 +127,7 @@ internal static class PlatformWorkload
     public static List<KeyValuePair<string, string>> CreateEnvironment(
         PlatformName platform,
         ApplicationId application,
-        IWorkloadResource workload,
+        WorkloadResource workload,
         IReadOnlyDictionary<string, string> settings)
     {
         var environment = new List<KeyValuePair<string, string>>
@@ -142,7 +142,7 @@ internal static class PlatformWorkload
             environment.Add(new(AppEnvironment.Variables.Tier, tier));
         }
 
-        foreach (var port in workload.Spec.Ports)
+        foreach (var port in workload.Properties.Ports)
         {
             environment.Add(new(AppEnvironment.Variables.Endpoint(port.Name, "HOST"), "0.0.0.0"));
             environment.Add(new(AppEnvironment.Variables.Endpoint(port.Name, "PORT"), port.Number.ToString(CultureInfo.InvariantCulture)));
@@ -152,7 +152,7 @@ internal static class PlatformWorkload
             }
         }
 
-        foreach (var mount in workload.Spec.Mounts)
+        foreach (var mount in workload.Properties.Mounts)
         {
             environment.Add(new(AppEnvironment.Variables.Mount(mount.Volume.Name.Value), mount.Path));
         }
@@ -169,7 +169,7 @@ internal static class PlatformWorkload
     /// The workload's outputs once it is ready: its host, each port's number and, for the port named
     /// <c>http</c> or else the first TCP port, its address as <see cref="UrlOutput"/>.
     /// </summary>
-    public static Dictionary<string, string> CreateOutputs(IWorkloadResource workload, string host)
+    public static Dictionary<string, string> CreateOutputs(WorkloadResource workload, string host)
     {
         var outputs = new Dictionary<string, string>(StringComparer.Ordinal)
         {
@@ -177,7 +177,7 @@ internal static class PlatformWorkload
         };
 
         WorkloadPort? url = null;
-        foreach (var port in workload.Spec.Ports)
+        foreach (var port in workload.Properties.Ports)
         {
             outputs[PortOutputPrefix + port.Name] = port.Number.ToString(CultureInfo.InvariantCulture);
             if (port.Protocol == WorkloadPortProtocol.Tcp && (url is null || (port.Name == HttpPortName && url.Name != HttpPortName)))
@@ -205,16 +205,16 @@ internal static class PlatformWorkload
 
     /// <summary>
     /// The hash input every platform shares for a workload: its image, its shape and its environment.
-    /// A platform appends what only it builds, its template version first.
+    /// A platform appends what only it builds, its template version first. The replica count is not in
+    /// it: scaling adds or removes replicas of the same template, and replaces none.
     /// </summary>
-    public static StringBuilder CreateHashInput(int templateVersion, string image, IWorkloadResource workload,
+    public static StringBuilder CreateHashInput(int templateVersion, string image, WorkloadResource workload,
         IReadOnlyList<KeyValuePair<string, string>> environment)
     {
-        var spec = workload.Spec;
+        var spec = workload.Properties;
         var text = new StringBuilder();
         Append(text, "template", templateVersion.ToString(CultureInfo.InvariantCulture));
         Append(text, "image", image);
-        Append(text, "replicas", spec.Replicas.ToString(CultureInfo.InvariantCulture));
         Append(text, "stateful", spec.Stateful ? "true" : "false");
         Append(text, "oneShot", spec.OneShot ? "true" : "false");
         foreach (var port in spec.Ports)
@@ -268,9 +268,9 @@ internal static class PlatformWorkload
     /// <summary>
     /// The diagnostics a platform adds for what the workload asks and no platform applies yet.
     /// </summary>
-    public static void AddUnappliedWarnings(IWorkloadResource workload, List<ResourceDiagnostic> diagnostics)
+    public static void AddUnappliedWarnings(WorkloadResource workload, List<ResourceDiagnostic> diagnostics)
     {
-        if (workload.Spec.Identity is { } identity)
+        if (workload.Properties.Identity is { } identity)
         {
             diagnostics.Add(Warning(workload, "IdentityNotApplied", string.Format(CultureInfo.InvariantCulture,
                 "Workload '{0}' runs as identity '{1}', which this platform does not apply yet: it runs with the platform's default identity.",
