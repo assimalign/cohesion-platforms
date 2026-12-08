@@ -40,7 +40,7 @@ internal static class KubernetesWorkloadTemplate
     /// what the platform builds is applied over the objects an earlier version created. Bump it with any
     /// such change.
     /// </summary>
-    public const int TemplateVersion = 1;
+    public const int TemplateVersion = 2;
 
     // Waiting reasons that do not resolve without a change to what the workload runs.
     private static readonly HashSet<string> _fatalReasons = new(StringComparer.Ordinal)
@@ -155,7 +155,7 @@ internal static class KubernetesWorkloadTemplate
     }
 
     /// <summary>
-    /// Builds the Deployment of a stateless workload.
+    /// Builds the Deployment of a stateless workload, which rolls a change out one pod at a time.
     /// </summary>
     public static V1Deployment CreateDeployment(string name, ApplicationId application, IWorkloadResource workload, string hash, V1PodTemplateSpec template)
     {
@@ -169,6 +169,15 @@ internal static class KubernetesWorkloadTemplate
                 Replicas = workload.Spec.Replicas,
                 Selector = new V1LabelSelector { MatchLabels = SelectResource(application, workload) },
                 Template = template,
+
+                // One pod at a time: a new pod starts beside the old ones, and an old pod stops only
+                // once its replacement is ready, so a change never takes the workload down and a bad
+                // change stops at its first pod while the old pods keep serving.
+                Strategy = new V1DeploymentStrategy
+                {
+                    Type = "RollingUpdate",
+                    RollingUpdate = new V1RollingUpdateDeployment { MaxSurge = 1, MaxUnavailable = 0 },
+                },
             },
         };
     }
@@ -189,6 +198,16 @@ internal static class KubernetesWorkloadTemplate
                 ServiceName = name,
                 Selector = new V1LabelSelector { MatchLabels = SelectResource(application, workload) },
                 Template = template,
+
+                // A StatefulSet keeps each pod's identity, so it cannot start a replacement beside the
+                // old pod: it replaces one pod at a time, from the highest ordinal down, and waits for
+                // each to be ready before the next.
+                PodManagementPolicy = "OrderedReady",
+                UpdateStrategy = new V1StatefulSetUpdateStrategy
+                {
+                    Type = "RollingUpdate",
+                    RollingUpdate = new V1RollingUpdateStatefulSetStrategy { Partition = 0 },
+                },
             },
         };
     }

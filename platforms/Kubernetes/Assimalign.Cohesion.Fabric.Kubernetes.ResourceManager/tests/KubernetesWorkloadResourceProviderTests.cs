@@ -62,6 +62,42 @@ public sealed class KubernetesWorkloadResourceProviderTests
         service.Spec.Ports.ShouldHaveSingleItem().TargetPort.Value.ShouldBe("http");
     }
 
+    [Fact(DisplayName = "Cohesion Test [Fabric.Kubernetes.ResourceManager] - DeployAsync: Should roll a Deployment out one pod at a time with none down")]
+    public async Task DeployAsync_Deployment_ShouldRollOutOnePodAtATime()
+    {
+        // Arrange
+        var api = new FakeKubernetesApi();
+        var (manager, _) = KubernetesDeployment.Build(api);
+
+        // Act
+        var result = await manager.DeployAsync(KubernetesDeployment.Model(new WorkloadResource("web", image) { Spec = new WorkloadSpec { Replicas = 4 } }));
+
+        // Assert
+        result.Diagnostics.ShouldBeEmpty();
+        var strategy = api.Get<V1Deployment>("storefront-web").ShouldNotBeNull().Spec.Strategy;
+        strategy.Type.ShouldBe("RollingUpdate");
+        strategy.RollingUpdate.MaxSurge.Value.ShouldBe("1");
+        strategy.RollingUpdate.MaxUnavailable.Value.ShouldBe("0");
+    }
+
+    [Fact(DisplayName = "Cohesion Test [Fabric.Kubernetes.ResourceManager] - DeployAsync: Should update a StatefulSet one pod at a time, in order")]
+    public async Task DeployAsync_StatefulSet_ShouldUpdateOnePodAtATime()
+    {
+        // Arrange
+        var api = new FakeKubernetesApi();
+        var (manager, _) = KubernetesDeployment.Build(api);
+
+        // Act
+        var result = await manager.DeployAsync(KubernetesDeployment.Model(new WorkloadResource("db", image) { Spec = new WorkloadSpec { Replicas = 4, Stateful = true } }));
+
+        // Assert
+        result.Diagnostics.ShouldBeEmpty();
+        var spec = api.Get<V1StatefulSet>("storefront-db").ShouldNotBeNull().Spec;
+        spec.PodManagementPolicy.ShouldBe("OrderedReady");
+        spec.UpdateStrategy.Type.ShouldBe("RollingUpdate");
+        spec.UpdateStrategy.RollingUpdate.Partition.ShouldBe(0);
+    }
+
     [Fact(DisplayName = "Cohesion Test [Fabric.Kubernetes.ResourceManager] - DeployAsync: Should apply nothing again when nothing changed")]
     public async Task DeployAsync_Unchanged_ShouldNotApplyAgain()
     {

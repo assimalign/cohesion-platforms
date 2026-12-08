@@ -27,6 +27,14 @@ flowchart LR
 - **One kind per workload.** Stateless is a Deployment, `Stateful` a StatefulSet (its Service named
   as its governing service), `OneShot` a Job. Applying one kind deletes the other two of the same
   name, so a workload that changes kind leaves nothing behind.
+- **A change rolls out one pod at a time.** A Deployment uses `RollingUpdate` with `maxSurge: 1`
+  and `maxUnavailable: 0`: the new pod starts beside the old ones and an old pod stops only once
+  its replacement is ready, so four pods are replaced one by one with all four serving throughout.
+  A bad change stops at its first pod, the old pods keep serving, and the reconcile fails with the
+  pod's reason. A StatefulSet keeps each pod's identity, so it cannot start a replacement beside the
+  old pod: `OrderedReady` with `RollingUpdate` replaces one pod at a time from the highest ordinal
+  down, so one pod of the set is down while it is replaced. Without a readiness probe a pod counts as
+  ready once its container runs, so a workload that needs warm-up should declare `Readiness`.
 - **A Job is replaced, not patched.** Its pod template cannot change, so a new hash deletes the Job,
   waits until it is gone, and applies a new one.
 - **Selectors never change.** They carry application, category and resource labels, never the hash
