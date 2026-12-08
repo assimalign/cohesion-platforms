@@ -1,8 +1,29 @@
 # Platform Areas (`platforms/**`)
 
-This repository will hold each platform's fabric contract package and its drivers,
-`Assimalign.Cohesion.Fabric.<Platform>` and `Assimalign.Cohesion.Fabric.<Platform>.Drivers`.
-Those packages are planned for a later stage. See `../cohesion/.claude/rules/fabric.md`.
+This repository holds each platform's resource manager package,
+`Assimalign.Cohesion.Fabric.<Platform>.ResourceManager`, named as a fabric area's resource manager
+project is. It holds the platform's `IResourceManagerPlatform` and its resource providers, which
+derive from the fabric area bases (`WorkloadResourceProvider`, `VolumeResourceProvider`). See
+`../cohesion/.claude/rules/fabric.md`.
+
+## Layout
+
+```
+platforms/
+├── Shared/        PlatformWorkload.cs: linked into each platform as Internal source
+├── Docker/        Fabric.Docker.ResourceManager
+└── Kubernetes/    Fabric.Kubernetes.ResourceManager
+```
+
+- A platform type package, `Assimalign.Cohesion.Fabric.<Platform>`, comes when a platform needs a
+  resource type of its own. None does yet.
+- What every platform does the same way for a workload (object names, the runtime contract's
+  environment, outputs, the workload hash, diagnostics) is `platforms/Shared/PlatformWorkload.cs`,
+  compiled into each platform with `<Compile Include="..\..\..\Shared\PlatformWorkload.cs"
+  Link="Internal\PlatformWorkload.cs" />`. It is internal in each assembly, so it is no public
+  surface.
+- A provider reports a failure as a `ResourceDiagnostic` with a stable code and a Failed state; it
+  throws only on a bad argument.
 
 ## Layering
 
@@ -20,8 +41,8 @@ COHPLT001 rejects `Assimalign.Cohesion.<X>.ApplicationModel`,
 
 ## CI and packages
 
-- **`ci-packages.yml`** publishes nothing until the fabric platform packages exist. It has
-  only a manual trigger for now, and its pack and publish jobs skip manual runs. The
+- **`ci-packages.yml`** tests and packs every project in `CI_PACKAGE_PROJECTS` on every `main`
+  push and same-repository pull request, and publishes them. The
   publisher targets Assimalign GitHub Packages and uses CI versions (`10.0.0-preview.0.ci.<run>`
   or `10.0.0-preview.0.pr.<pr>.<run>`).
 - **The cohesion pin.** `CohesionPackageVersion` in

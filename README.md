@@ -3,9 +3,13 @@
 The **deployment plane** for [Cohesion](https://github.com/assimalign/cohesion), Assimalign's
 code-first, multi-service application framework for .NET.
 
-This repository will hold each platform's fabric contract package and its drivers,
-`Assimalign.Cohesion.Fabric.<Platform>` and `Assimalign.Cohesion.Fabric.<Platform>.Drivers`.
-Those packages are planned for a later stage. See `../cohesion/.claude/rules/fabric.md`.
+This repository holds each platform's resource manager package: the platform a Cohesion resource
+manager runs fabric resources on. See `../cohesion/.claude/rules/fabric.md`.
+
+| Package | Runs |
+| --- | --- |
+| [`Assimalign.Cohesion.Fabric.Docker.ResourceManager`](platforms/Docker/README.md) | Workloads as containers and volumes as named volumes on a Docker-compatible engine, Podman's included |
+| [`Assimalign.Cohesion.Fabric.Kubernetes.ResourceManager`](platforms/Kubernetes/README.md) | Workloads as Deployments, StatefulSets or Jobs with a Service, and volumes as PersistentVolumeClaims |
 
 Delivery is tracked in the shared org [Project #13 "Cohesion"](https://github.com/orgs/assimalign/projects/13)
 under WBS program root `L04.01` (`Codebase = cohesion-platforms`). See the
@@ -32,8 +36,8 @@ Every Cohesion package is consumed at one version (`build/Targets/Build.Referenc
    packs `../cohesion` as it is into its `_out/packages`, which restore appends automatically, and
    `-p:CohesionSiblingPackageVersion=10.0.0-preview.1.local` selects it.
 
-`ci-packages.yml` publishes nothing until the fabric platform packages land. It has only a manual
-trigger for now, and its pack and publish jobs skip manual runs.
+`ci-packages.yml` tests, packs and publishes both platform packages on every `main` push and
+same-repository pull request.
 
 ## Local Kubernetes development
 

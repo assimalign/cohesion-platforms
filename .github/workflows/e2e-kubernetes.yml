@@ -1,0 +1,70 @@
+# The Kubernetes platform end to end on kind: KubernetesEndToEndTests deploys an nginx workload
+# through a resource manager in the test process into a namespace of its own, checks the Deployment
+# is ready and the Service exists, then deploys a model without it and checks the Deployment is gone.
+#
+# On demand and weekly rather than on every push: creating a kind cluster takes minutes, and the unit
+# tests in platform-kubernetes.yml already gate every push.
+name: Platform Kubernetes E2E
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * 1"
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  kind:
+    runs-on: ${{ fromJSON(vars.CI_RUNNERS || '{}')['ubuntu-24.04'] || 'ubuntu-24.04' }}
+    timeout-minutes: 40
+    env:
+      COHESION_KIND_CONTEXT: kind-cohesion
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      # The cohesion packages CohesionPackageVersion pins come from GitHub Packages.
+      - name: Add GitHub Packages source
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          dotnet nuget add source "https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json" `
+            --name github --username "${{ github.actor }}" --password $env:GITHUB_TOKEN --store-password-in-clear-text
+
+      - name: Install kind
+        shell: bash
+        run: |
+          curl -fsSLo ./kind https://kind.sigs.k8s.io/dl/v0.30.0/kind-linux-amd64
+          chmod +x ./kind
+          sudo mv ./kind /usr/local/bin/kind
+          kind version
+
+      - name: Create the cluster
+        shell: bash
+        run: kind create cluster --name cohesion --wait 180s
+
+      - name: Run KubernetesEndToEndTests
+        shell: pwsh
+        run: |
+          dotnet test platforms/Kubernetes/Assimalign.Cohesion.Fabric.Kubernetes.ResourceManager/tests/Assimalign.Cohesion.Fabric.Kubernetes.ResourceManager.Tests.csproj `
+            --configuration Release `
+            --filter 'FullyQualifiedName~KubernetesEndToEndTests' `
+            --logger 'trx;LogFileName=kind.trx' --results-directory "$env:RUNNER_TEMP/kind-results"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # A skipped test passes dotnet test; the run counts only when the test executed and passed.
+          [xml] $results = Get-Content -Raw "$env:RUNNER_TEMP/kind-results/kind.trx"
+          $counters = $results.TestRun.ResultSummary.Counters
+          if ($counters.executed -ne '1' -or $counters.passed -ne '1') {
+            throw "Expected KubernetesEndToEndTests to execute and pass once; it executed $($counters.executed) and passed $($counters.passed)."
+          }
+          'KubernetesEndToEndTests: executed and passed.' >> $env:GITHUB_STEP_SUMMARY
+
+      - name: Delete the cluster
+        if: always()
+        shell: bash
+        run: kind delete cluster --name cohesion || true

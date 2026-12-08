@@ -17,9 +17,16 @@
 name: CI Packages
 
 on:
-  # Manual dispatch only until the fabric platform packages land. With no packable projects,
-  # the pack job skips manual runs and the publish job skips with it.
-  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '.claude/**'
+      - 'docs/**'
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths-ignore:
+      - '.claude/**'
+      - 'docs/**'
 
 permissions:
   contents: read
@@ -27,7 +34,9 @@ permissions:
   packages: read
 
 env:
-  CI_PACKAGE_PROJECTS: ""
+  CI_PACKAGE_PROJECTS: >-
+    platforms/Docker/Assimalign.Cohesion.Fabric.Docker.ResourceManager
+    platforms/Kubernetes/Assimalign.Cohesion.Fabric.Kubernetes.ResourceManager
 
 jobs:
   pack:

@@ -67,9 +67,8 @@ This repo uses the same centralized-MSBuild model as the cohesion repo, minus co
 - The composite build action (`.github/actions/build`) builds and tests one project.
   Its `cohesion-ref` input builds against a sibling cohesion checkout at a ref, packed
   at cohesion's `.local` version and passed to restore as `CohesionSiblingPackageVersion`.
-- `ci-packages.yml` is the only publisher. It publishes nothing until the fabric platform
-  packages land. It has only a manual trigger for now, and its pack and publish jobs skip
-  manual runs. See [Platform Areas](platform-areas.md#ci-and-packages).
+- `ci-packages.yml` is the only publisher. It packs the projects in `CI_PACKAGE_PROJECTS` on
+  every `main` push and same-repository pull request. See [Platform Areas](platform-areas.md#ci-and-packages).
 - Runners: a job's `runs-on` looks its GitHub-hosted label up in the `CI_RUNNERS` organization
   variable (`${{ fromJSON(vars.CI_RUNNERS || '{}')[matrix.os] || matrix.os }}`), a JSON map from
   hosted label to replacement label (Blacksmith since 2026-11). An omitted label or an unset variable
