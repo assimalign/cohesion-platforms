@@ -14,7 +14,8 @@
 
 	    The hide is partial: the assemblies stay in the shared framework at run time, and a NuGet
 	    package that brings Microsoft.Extensions.* is not touched here; COHPLT001 still refuses it.
-	    The same target ships in the Cohesion SDK.
+	    The same target ships in the Cohesion SDK (Targets/Assimalign.Cohesion.Sdk.FrameworkExtensions.targets,
+	    assimalign/cohesion#1970), where CohesionHideFrameworkExtensions=false turns it off.
 	-->
 	<Target Name="CohesionHideFrameworkExtensions" AfterTargets="ResolveTargetingPackAssets">
 		<ItemGroup>
