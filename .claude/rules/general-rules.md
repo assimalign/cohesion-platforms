@@ -33,7 +33,7 @@ Version goes in `build/Targets/Build.References.Packages.targets` first.
 - Namespace: `namespace Assimalign.Cohesion.Database.Documents;`
 
 ### Target framework
-- Libraries target `net10.0` — but the target framework is centrally managed via `TargetFrameworkLatest` in `build/Targets/Build.TargetFramework.props`, so per-project overrides are normally not needed.
+- Libraries target `net11.0` — but the target framework is centrally managed via `TargetFrameworkLatest` in `build/Targets/Build.TargetFramework.props`, so per-project overrides are normally not needed.
 - Sanctioned exception: MSBuild task projects (e.g., `build/Tasks/`) target `netstandard2.0` so they load in-process under both VS (Framework MSBuild) and `dotnet` (Core MSBuild); `analyzers/` projects, if ever added, do the same.
 
 ### Preview language features

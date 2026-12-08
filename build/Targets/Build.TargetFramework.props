@@ -1,6 +1,6 @@
 <Project>
     <PropertyGroup>
-        <TargetFrameworkLatest>net10.0</TargetFrameworkLatest>
+        <TargetFrameworkLatest>net11.0</TargetFrameworkLatest>
         <TargetFrameworkForAnalyzers>netstandard2.0</TargetFrameworkForAnalyzers>
         <TargetFrameworkForLibraries>$(TargetFrameworkLatest)</TargetFrameworkForLibraries>
         <TargetFrameworkForResources>$(TargetFrameworkLatest)</TargetFrameworkForResources>

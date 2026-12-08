@@ -2,10 +2,22 @@
 
 ## Where the program stands
 
-**2026-11-24.** The Docker and Kubernetes gateway/instance pairs were removed with cohesion's
-old application model. Each platform's fabric contract package and its drivers
-(`Assimalign.Cohesion.Fabric.<Platform>` and `Assimalign.Cohesion.Fabric.<Platform>.Drivers`)
-will land in a later stage. See `../cohesion/.claude/rules/fabric.md`.
+**2026-12-08.** Docker and Kubernetes run on cohesion's December fabric model as
+`Assimalign.Cohesion.Fabric.ResourceManager.Docker` and
+`Assimalign.Cohesion.Fabric.ResourceManager.Kubernetes`. Each is an `IResourceManagerPlatform` with a workload provider and a volume provider, built on .NET 11
+against cohesion `main` (`11.0.0-preview.0.ci.302`, after assimalign/cohesion#1959, #1960 and #1961
+merged).
+
+What the platforms do not do yet:
+
+- **No image build.** A program workload runs the image `ProgramImages` binds to it, and fails
+  with `ImageUnbound` without one.
+- **No identity.** A workload's `Identity` is warned about (`IdentityNotApplied`) and not applied.
+- **Docker** runs no one-shot workload, applies no readiness probe and no volume capacity.
+- **Pending stays pending.** The resource manager does not reconcile a pending resource again; the
+  next deploy does.
+
+See `../cohesion/.claude/rules/fabric.md`.
 
 ## Work items
 
@@ -20,7 +32,8 @@ the first design. See the [cohesion-work-items skill](../.claude/skills/cohesion
   [`Build.References.Packages.targets`](../build/Targets/Build.References.Packages.targets)
   pins the cohesion CI build. See [Build System](../.claude/rules/build-system.md#consuming-cohesion-packages)
   for the package feed and sibling checkout override.
-- `ci-packages.yml` publishes nothing until the fabric platform packages exist.
+- `ci-packages.yml` tests, packs and publishes both platform packages on every `main` push and
+  same-repository pull request.
 
 ## Local development
 
@@ -38,3 +51,6 @@ for the Podman prerequisites.
 | 2026-10-30 | Kubernetes pair | Rebuilt on the restarted ApplicationModel; kind end-to-end passes locally. |
 | 2026-10-31 | Docker pair | Rebuilt on the Kubernetes pair's pattern; Podman end-to-end passes locally. |
 | 2026-10-31 | Revision rule | Kubernetes moved to Docker's revision and workload split (GK5, template version 3). |
+| 2026-11-24 | Pairs removed | The gateway/instance pairs were removed with cohesion's old application model. |
+| 2026-12-08 | Fabric platforms | Docker and Kubernetes resource manager platforms on the December fabric model; Podman end-to-end passes locally, kind end-to-end is CI-only. |
+| 2026-12-08 | .NET 11 | Moved to .NET 11 and cohesion main; packages renamed `Fabric.ResourceManager.<Platform>` after cohesion inverted its area resource manager names. Kubernetes rolls a change out one pod at a time. |

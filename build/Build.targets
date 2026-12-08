@@ -4,6 +4,7 @@
 	<Import Project="Targets\Build.References.Packages.targets" />
 	<Import Project="Targets\Build.References.Projects.targets" />
 	<Import Project="Targets\Build.References.Analyzers.targets" />
+	<Import Project="Targets\Build.References.Framework.targets" />
 	<Import Project="Targets\Build.Rules.targets" />
 	<Import Project="Targets\Build.SharedFiles.targets" />
 </Project>

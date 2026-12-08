@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<RootNamespace>Assimalign.Cohesion.Fabric.ResourceManager.Docker</RootNamespace>
+		<Description>The Docker platform of a Cohesion resource manager: runs fabric workloads as containers and applies fabric volumes as named volumes on a Docker-compatible engine, through the Engine API.</Description>
+	</PropertyGroup>
+	<ItemGroup>
+		<CohesionPackageReference Include="Assimalign.Cohesion.Fabric.ResourceManager.Storage" />
+		<CohesionPackageReference Include="Assimalign.Cohesion.Fabric.ResourceManager.Workloads" />
+	</ItemGroup>
+	<ItemGroup>
+		<!-- What every platform does the same way for a workload, compiled into each platform package. -->
+		<Compile Include="..\..\..\Shared\PlatformWorkload.cs" Link="Internal\PlatformWorkload.cs" />
+	</ItemGroup>
+</Project>

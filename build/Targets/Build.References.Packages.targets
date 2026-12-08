@@ -15,14 +15,14 @@
 
         <!--
             The cohesion build this repository builds against: a CI package version from the GitHub
-            Packages feed, as cohesion's ci-packages.yml publishes it (main: 10.0.0-preview.0.ci.<run>,
-            a pull request: 10.0.0-preview.0.pr.<pr>.<run>). Packages built here depend on exactly
+            Packages feed, as cohesion's ci-packages.yml publishes it (main: 11.0.0-preview.0.ci.<run>,
+            a pull request: 11.0.0-preview.0.pr.<pr>.<run>). Packages built here depend on exactly
             this version, so a consumer that pins both repositories' CI builds restores one cohesion
             build. A pull request's versions are deleted when it closes: move the pin to a main build
             once the pull request merges. Empty uses the release floor.
         -->
-        <CohesionPackageVersion Condition="'$(CohesionPackageVersion)' == ''">10.0.0-preview.0.ci.185</CohesionPackageVersion>
-        <_CohesionPackageVersionFloor>[10.0.0-preview.1, )</_CohesionPackageVersionFloor>
+        <CohesionPackageVersion Condition="'$(CohesionPackageVersion)' == ''">11.0.0-preview.0.ci.302</CohesionPackageVersion>
+        <_CohesionPackageVersionFloor>[11.0.0-preview.1, )</_CohesionPackageVersionFloor>
         <_CohesionConsumedPackageVersion>$(_CohesionPackageVersionFloor)</_CohesionConsumedPackageVersion>
         <_CohesionConsumedPackageVersion Condition="'$(CohesionPackageVersion)' != ''">[$(CohesionPackageVersion)]</_CohesionConsumedPackageVersion>
         <_CohesionConsumedPackageVersion Condition="Exists('$(_CohesionSiblingFeed)') AND '$(CohesionSiblingPackageVersion)' != ''">[$(CohesionSiblingPackageVersion)]</_CohesionConsumedPackageVersion>
@@ -35,9 +35,14 @@
             .github/scripts/Pack-CohesionSibling.ps1 uses each of these pins as a package root.
         -->
         <_CohesionPackage Include="Assimalign.Cohesion.Core" Version="$(_CohesionConsumedPackageVersion)" />
-        <_CohesionPackage Include="Assimalign.Cohesion.Hosting" Version="$(_CohesionConsumedPackageVersion)" />
-        <_CohesionPackage Include="Assimalign.Cohesion.Web" Version="$(_CohesionConsumedPackageVersion)" />
-        <_CohesionPackage Include="Assimalign.Cohesion.Web.Hosting" Version="$(_CohesionConsumedPackageVersion)" />
+        <_CohesionPackage Include="Assimalign.Cohesion.Fabric" Version="$(_CohesionConsumedPackageVersion)" />
+        <_CohesionPackage Include="Assimalign.Cohesion.Fabric.Platforms" Version="$(_CohesionConsumedPackageVersion)" />
+        <_CohesionPackage Include="Assimalign.Cohesion.Fabric.ResourceManager" Version="$(_CohesionConsumedPackageVersion)" />
+        <_CohesionPackage Include="Assimalign.Cohesion.Fabric.ResourceManager.Hosting" Version="$(_CohesionConsumedPackageVersion)" />
+        <_CohesionPackage Include="Assimalign.Cohesion.Fabric.Storage" Version="$(_CohesionConsumedPackageVersion)" />
+        <_CohesionPackage Include="Assimalign.Cohesion.Fabric.ResourceManager.Storage" Version="$(_CohesionConsumedPackageVersion)" />
+        <_CohesionPackage Include="Assimalign.Cohesion.Fabric.Workloads" Version="$(_CohesionConsumedPackageVersion)" />
+        <_CohesionPackage Include="Assimalign.Cohesion.Fabric.ResourceManager.Workloads" Version="$(_CohesionConsumedPackageVersion)" />
     </ItemGroup>
     <ItemGroup>
         <_CohesionPackage Include="KubernetesClient" Version="17.0.14" />

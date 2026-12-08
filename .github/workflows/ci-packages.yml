@@ -3,8 +3,8 @@
 # The CI channel stages shipped platform packages in the Assimalign GitHub Packages feed.
 # It uses the same CI version format as cohesion's .github/workflows/ci-packages.yml:
 #
-#     canonical 10.0.0-preview.1  ->  main: 10.0.0-preview.0.ci.<run>
-#                                     PR:   10.0.0-preview.0.pr.<pr>.<run>
+#     canonical 11.0.0-preview.1  ->  main: 11.0.0-preview.0.ci.<run>
+#                                     PR:   11.0.0-preview.0.pr.<pr>.<run>
 #
 # Every CI version extends the canonical version's predecessor, so it sorts below the release it
 # builds toward.
@@ -17,9 +17,16 @@
 name: CI Packages
 
 on:
-  # Manual dispatch only until the fabric platform packages land. With no packable projects,
-  # the pack job skips manual runs and the publish job skips with it.
-  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '.claude/**'
+      - 'docs/**'
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths-ignore:
+      - '.claude/**'
+      - 'docs/**'
 
 permissions:
   contents: read
@@ -27,7 +34,9 @@ permissions:
   packages: read
 
 env:
-  CI_PACKAGE_PROJECTS: ""
+  CI_PACKAGE_PROJECTS: >-
+    platforms/Docker/Assimalign.Cohesion.Fabric.ResourceManager.Docker
+    platforms/Kubernetes/Assimalign.Cohesion.Fabric.ResourceManager.Kubernetes
 
 jobs:
   pack:
